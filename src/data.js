@@ -21,7 +21,7 @@ export const profile = {
   phoneLabel: '(+91) 8392822055',
   github: GH,
   linkedin: 'https://www.linkedin.com/in/rohit-kumar-8b3018392',
-  instagram: 'https://www.instagram.com/rohit_lohiwal?igsh=MXQ5cnBoaGpxNmFudw==',
+  instagram: 'https://www.instagram.com/heyrohitk_?hvrq=MXQ5cnBoaGpxNmFudw==',
   resume: '/Rohit_Kumar_Resume.pdf',
 }
 
