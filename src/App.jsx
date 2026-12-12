@@ -20,7 +20,7 @@ import github from './assets/github-original.png'
 import git from './assets/git-plain.png'
 import figma from './assets/figma-original.png'
 
-import myCvImg from './assets/cv.png'
+import resumePdf from './assets/Rohit_Kumar_Resume.pdf'
 
 import { profile, projects, stats, certificates } from './data'
 
@@ -444,12 +444,12 @@ function App() {
                     <li className="flex gap-3"><span className="text-neutral-500">Skills</span>React, Python, SQL, Firebase, C++</li>
                   </ul>
                   <div className="mt-7 flex flex-wrap gap-3">
-                    <a href={profile.resume} download className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-neutral-900 hover:bg-neutral-200 transition-colors">Download PDF</a>
+                    <a href={resumePdf} download="Rohit_Kumar_Resume.pdf" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-neutral-900 hover:bg-neutral-200 transition-colors">Download PDF</a>
                     <button onClick={() => setIsCvOpen(true)} className="rounded-full border border-white/30 px-6 py-3 text-sm font-semibold hover:bg-white/10 transition-colors cursor-pointer">View full size</button>
                   </div>
                 </div>
                 <button onClick={() => setIsCvOpen(true)} aria-label="Open resume" className="group relative block h-[380px] sm:h-[440px] overflow-hidden rounded-2xl border border-neutral-700 bg-white shadow-2xl cursor-zoom-in">
-                  <img src={myCvImg} alt="Rohit Kumar resume" className="w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" />
+                  <iframe title="Resume preview" src={`${resumePdf}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`} className="pointer-events-none h-[640px] sm:h-[700px] w-full bg-white" />
                   <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent" />
                   <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/95 px-4 py-1.5 text-xs font-semibold text-neutral-900">Click to view full resume</span>
                 </button>
@@ -586,11 +586,20 @@ function App() {
               <div className="flex items-center justify-between border-b border-neutral-800 bg-neutral-950 p-4">
                 <h3 className="text-lg font-bold text-white">Resume</h3>
                 <div className="flex items-center gap-2">
-                  <a href={profile.resume} download className="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-neutral-900 hover:bg-neutral-200">Download PDF</a>
+                  <a href={resumePdf} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-block rounded-full border border-white/30 px-4 py-1.5 text-xs font-semibold text-white hover:bg-white/10">Open in new tab</a>
+                  <a href={resumePdf} download="Rohit_Kumar_Resume.pdf" className="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-neutral-900 hover:bg-neutral-200">Download PDF</a>
                   <button onClick={() => setIsCvOpen(false)} aria-label="Close" className="w-9 h-9 rounded-full bg-neutral-800 hover:bg-neutral-700 text-white cursor-pointer">✕</button>
                 </div>
               </div>
-              <div className="bg-neutral-950 p-4"><img src={myCvImg} alt="Rohit Kumar resume" className="block h-auto w-full rounded-lg shadow-md" /></div>
+              <div className="bg-neutral-950 p-4">
+                {/* Desktop: real PDF, so links inside it are clickable */}
+                <iframe title="Resume PDF" src={`${resumePdf}#toolbar=0&navpanes=0&view=FitH`} className="hidden md:block h-[80vh] w-full rounded-lg bg-white" />
+                {/* Mobile: phones can't show PDFs inside a page well, so open it in a new tab */}
+                <div className="md:hidden flex flex-col items-center gap-4 py-10 text-center">
+                  <p className="text-sm text-neutral-300">Open the PDF to read it and tap its links.</p>
+                  <a href={resumePdf} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-neutral-900">Open PDF (links clickable)</a>
+                </div>
+              </div>
             </motion.div>
           </div>
         )}
